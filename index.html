@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhutan Travel Agent | Heavenly Bhutan Adventures</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e85a2b;
+            --secondary: #1a5d1a;
+            --secondary-dark: #0f4a0f;
+            --light: #f8f9fa;
+            --dark: #222;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header - Improved Alignment */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .header-contact i {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1588416389630-3c7c392a3d78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Search Form */
+        .search-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            max-width: 1000px;
+            margin: -80px auto 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            padding: 14px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .search-btn {
+            grid-column: 1 / -1;
+            background-color: var(--secondary);
+            color: white;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .search-btn:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Destinations */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .destinations {
+            padding: 60px 0 40px;
+        }
+
+        /* Improved 6-in-line grid with better spacing */
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .destination-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background-color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .destination-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .destination-card:hover .destination-img {
+            transform: scale(1.05);
+        }
+
+        .destination-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .destination-info h3 {
+            margin-bottom: 12px;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            line-height: 1.3;
+        }
+
+        .destination-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .destination-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .more-btn-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .btn-load-more {
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+        }
+
+        .btn-load-more:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Booking Modal */
+        .booking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .booking-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .itinerary-section {
+            margin-bottom: 40px;
+        }
+
+        .itinerary-section h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--light-gray);
+            padding-bottom: 10px;
+        }
+
+        .day-itinerary {
+            background-color: #f9f9f9;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .day-itinerary h5 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .day-itinerary h5 i {
+            color: var(--primary);
+        }
+
+        .day-itinerary p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .included-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+        }
+
+        .feature-item i {
+            color: var(--primary);
+        }
+
+        .booking-form-section {
+            background-color: #f9f9f9;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .booking-form-section h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .booking-form .form-group {
+            margin-bottom: 0;
+        }
+
+        .booking-form .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .booking-summary {
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* Packages */
+        .packages {
+            padding: 70px 0 50px;
+            background-color: var(--light-gray);
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+
+        .package-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .package-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .package-card:hover .package-img {
+            transform: scale(1.05);
+        }
+
+        .package-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .package-header h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            line-height: 1.3;
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .package-rating {
+            color: #ffc107;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .package-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .package-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .feature i {
+            color: var(--primary);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 70px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--gray);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--light-gray);
+        }
+
+        .author-info h4 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 70px 0 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .destination-grid,
+            .package-grid,
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .included-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .search-container {
+                margin: -60px auto 50px;
+            }
+            
+            .nav-container {
+                gap: 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .header-buttons {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-container {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 25px 0;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-container.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                width: 100%;
+            }
+
+            .header-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                padding-top: 20px;
+                border-top: 1px solid var(--light-gray);
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .destination-grid,
+            .package-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .modal-content {
+                margin: 10px;
+                max-height: 95vh;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .search-container {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .header-contact {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                <div>Heavenly<span>Bhutan</span></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-container" id="navContainer">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#packages">Tour Packages</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="header-buttons">
+                    <div class="header-contact">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+975 1712 3456</span>
+                    </div>
+                    <button class="btn btn-primary" id="bookCallBtn">
+                        <i class="fas fa-calendar-alt"></i> Book a Call
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Discover the Magic of Bhutan</h1>
+            <p>Experience the last Shangri-La with our exclusive tour packages. From the majestic Himalayas to ancient monasteries, we offer unforgettable journeys to the Land of the Thunder Dragon.</p>
+            <button class="btn btn-primary" id="exploreToursBtn">
+                <i class="fas fa-compass"></i> Explore Tours
+            </button>
+        </div>
+    </section>
+
+    <!-- Search Form -->
+    <div class="container">
+        <div class="search-container">
+            <h2 style="margin-bottom: 25px; color: var(--secondary); text-align: center;">Find Your Perfect Bhutan Adventure</h2>
+            <form class="search-form" id="mainSearchForm">
+                <div class="form-group">
+                    <label for="destination"><i class="fas fa-map-marker-alt"></i> Destination</label>
+                    <input type="text" id="destination" class="form-control" placeholder="Thimphu, Paro, Punakha..." value="Bhutan">
+                </div>
+                <div class="form-group">
+                    <label for="checkin"><i class="fas fa-calendar-alt"></i> Check-in Date</label>
+                    <input type="date" id="checkin" class="form-control" value="2023-10-15">
+                </div>
+                <div class="form-group">
+                    <label for="checkout"><i class="fas fa-calendar-alt"></i> Check-out Date</label>
+                    <input type="date" id="checkout" class="form-control" value="2023-10-25">
+                </div>
+                <div class="form-group">
+                    <label for="travelers"><i class="fas fa-user-friends"></i> Travelers</label>
+                    <select id="travelers" class="form-control">
+                        <option>1 Traveler</option>
+                        <option selected>2 Travelers</option>
+                        <option>3 Travelers</option>
+                        <option>4 Travelers</option>
+                        <option>5+ Travelers</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn search-btn">
+                    <i class="fas fa-search"></i> Search Packages
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <h2 class="section-title">Popular Bhutan Destinations</h2>
+            <div class="destination-grid" id="destinationsGrid">
+                <!-- Destinations with functional buttons -->
+                <div class="destination-card">
+                    <img src="https://images.pexels.com/photos/2474082/pexels-photo-2474082.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tiger's Nest Monastery" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Tiger's Nest Monastery</h3>
+                        <p>Iconic cliffside monastery in Paro, perched 900m above the valley floor. One of Bhutan's most sacred sites and a must-visit pilgrimage destination.</p>
+                        <div class="destination-price">
+                            <span class="price">From $1,250</span>
+                            <button class="btn btn-outline view-tour-btn" data-tour="tigers-nest">
+                                <i class="fas fa-eye"></i> View Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.pexels.com/photos/2474088/pexels-photo-2474088.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Punakha Dzong" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Punakha Dzong</h3>
+                        <p>The majestic fortress at the confluence of Pho Chhu and Mo Chhu rivers, Bhutan's second oldest and most beautiful dzong with stunning architecture.</p>
+                        <div class="destination-price">
+                            <span class="price">From $980</span>
+                            <button class="btn btn-outline view-tour-btn" data-tour="punakha-dzong">
+                                <i class="fas fa-eye"></i> View Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.pexels.com/photos/2852101/pexels-photo-2852101.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dochula Pass" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Dochula Pass</h3>
+                        <p>Spectacular mountain pass at 3,100m with 108 memorial stupas. Offers breathtaking panoramic views of the Eastern Himalayas on clear days.</p>
+                        <div class="destination-price">
+                            <span class="price">From $850</span>
+                            <button class="btn btn-outline view-tour-btn" data-tour="dochula-pass">
+                                <i class="fas fa-eye"></i> View Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.pexels.com/photos/2474087/pexels-photo-2474087.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Paro Taktsang" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Paro Taktsang</h3>
+                        <p>Also known as Tiger's Nest, this sacred Buddhist site is built into a cliff face. The hike offers stunning views of Paro Valley below.</p>
+                        <div class="destination-price">
+                            <span class="price">From $1,100</span>
+                            <button class="btn btn-outline view-tour-btn" data-tour="paro-taktsang">
+                                <i class="fas fa-eye"></i> View Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1620485266743-6b9a47bc6c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Thimphu" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Thimphu Capital</h3>
+                        <p>Bhutan's capital city blending traditional culture with modernity, home to Tashichho Dzong, vibrant markets, and cultural museums.</p>
+                        <div class="destination-price">
+                            <span class="price">From $1,050</span>
+                            <button class="btn btn-outline view-tour-btn" data-tour="thimphu">
+                                <i class="fas fa-eye"></i> View Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gangtey Valley" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Gangtey Valley</h3>
+                        <p>Beautiful glacial valley and winter home to endangered black-necked cranes from Tibet. Peaceful and picturesque landscape.</p>
+                        <div class="destination-price">
+                            <span class="price">From $950</span>
+                            <button class="btn btn-outline view-tour-btn" data-tour="gangtey">
+                                <i class="fas fa-eye"></i> View Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <h2 class="section-title">Featured Bhutan Tour Packages</h2>
+            <div class="package-grid" id="packagesGrid">
+                <!-- Package 1: Tiger's Nest Trek -->
+                <div class="package-card">
+                    <img src="https://images.pexels.com/photos/2474083/pexels-photo-2474083.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tiger's Nest Trek" class="package-img">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3>Tiger's Nest Trek Experience</h3>
+                            <div class="package-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <p>5-day immersive experience focusing on the iconic Tiger's Nest hike with expert guides, photography opportunities, and cultural insights.</p>
+                        <div class="package-features">
+                            <div class="feature">
+                                <i class="far fa-calendar"></i>
+                                <span>5 Days / 4 Nights</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-hiking"></i>
+                                <span>Moderate Difficulty</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-utensils"></i>
+                                <span>All Meals Included</span>
+                            </div>
+                        </div>
+                        <div class="destination-price">
+                            <span class="price">$1,950/person</span>
+                            <button class="btn btn-primary book-now-btn" data-package="tigers-nest-trek">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 2: Cultural Discovery -->
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1578662990686-5d1674a5dc77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cultural Tour" class="package-img">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3>Bhutan Cultural Discovery</h3>
+                            <div class="package-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p>7-day journey through Bhutan's cultural heartland, visiting ancient dzongs, monasteries, and vibrant festivals with local guides.</p>
+                        <div class="package-features">
+                            <div class="feature">
+                                <i class="far fa-calendar"></i>
+                                <span>7 Days / 6 Nights</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-user-friends"></i>
+                                <span>Small Group</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-hotel"></i>
+                                <span>4-Star Hotels</span>
+                            </div>
+                        </div>
+                        <div class="destination-price">
+                            <span class="price">$2,450/person</span>
+                            <button class="btn btn-primary book-now-btn" data-package="cultural-discovery">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 3: Mountain Passes -->
+                <div class="package-card">
+                    <img src="https://images.pexels.com/photos/2852105/pexels-photo-2852105.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mountain Pass Tour" class="package-img">
+                    <div class="package-content">
+                        <div class="package-header">
+                            <h3>Bhutan Mountain Passes</h3>
+                            <div class="package-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p>8-day tour exploring Bhutan's spectacular mountain passes including Dochula, Chele La, and Pele La with stunning Himalayan views.</p>
+                        <div class="package-features">
+                            <div class="feature">
+                                <i class="far fa-calendar"></i>
+                                <span>8 Days / 7 Nights</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-road"></i>
+                                <span>Scenic Drives</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-camera"></i>
+                                <span>Photography Stops</span>
+                            </div>
+                        </div>
+                        <div class="destination-price">
+                            <span class="price">$2,200/person</span>
+                            <button class="btn btn-primary book-now-btn" data-package="mountain-passes">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Traveler Experiences</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Heavenly Bhutan arranged the most incredible trip of my life. The Tiger's Nest hike was challenging but absolutely worth it. Our guide made the experience truly special!"
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Johnson" class="author-img">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Tiger's Nest Trek, March 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The view from Dochula Pass took my breath away. Seeing the 108 stupas against the Himalayan backdrop was a spiritual experience I'll never forget."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="author-img">
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Mountain Pass Tour, January 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Punakha Dzong was even more beautiful in person than in photos. The architecture, location at the river confluence - everything was perfect!"
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Elena Rodriguez" class="author-img">
+                        <div class="author-info">
+                            <h4>Elena Rodriguez</h4>
+                            <p>Cultural Discovery, November 2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Heavenly Bhutan</h3>
+                    <p>Your trusted partner for authentic Bhutan travel experiences since 2010. We are a licensed Bhutan travel agency specializing in cultural, trekking, and wellness tours.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#packages">Tour Packages</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Thimphu, Bhutan</li>
+                        <li><i class="fas fa-phone"></i> +975-17123456</li>
+                        <li><i class="fas fa-envelope"></i> info@heavenlybhutan.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get special offers and updates on Bhutan travel.</p>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <input type="email" id="newsletterEmail" class="form-control" placeholder="Your email address" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">
+                        <button class="btn btn-primary" id="subscribeBtn" style="margin-top: 10px; width: 100%;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Heavenly Bhutan Travel Agency. All rights reserved. | Bhutan Tourism Council Licensed</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="booking-modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Book Your Bhutan Adventure</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="itinerary-section">
+                    <h4>Tour Itinerary</h4>
+                    <div id="itineraryContent">
+                        <!-- Itinerary will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="included-features">
+                    <h4>What's Included</h4>
+                    <div id="includedFeatures">
+                        <!-- Features will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="booking-form-section">
+                    <h4>Booking Information</h4>
+                    <form class="booking-form" id="bookingForm">
+                        <div class="form-group">
+                            <label for="bookingName">Full Name *</label>
+                            <input type="text" id="bookingName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingEmail">Email Address *</label>
+                            <input type="email" id="bookingEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingPhone">Phone Number *</label>
+                            <input type="tel" id="bookingPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTravelers">Number of Travelers *</label>
+                            <select id="bookingTravelers" class="form-control" required>
+                                <option value="1">1 Traveler</option>
+                                <option value="2" selected>2 Travelers</option>
+                                <option value="3">3 Travelers</option>
+                                <option value="4">4 Travelers</option>
+                                <option value="5">5+ Travelers</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingDate">Preferred Start Date *</label>
+                            <input type="date" id="bookingDate" class="form-control" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="bookingNotes">Special Requests</label>
+                            <textarea id="bookingNotes" class="form-control" rows="3" placeholder="Any dietary requirements, special accommodations, or other requests..."></textarea>
+                        </div>
+                    </form>
+                    
+                    <div class="booking-summary">
+                        <h4>Booking Summary</h4>
+                        <div class="summary-item">
+                            <span>Tour Package:</span>
+                            <span id="summaryPackage">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Duration:</span>
+                            <span id="summaryDuration">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Price per person:</span>
+                            <span id="summaryPrice">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Number of travelers:</span>
+                            <span id="summaryTravelers">2</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Amount:</span>
+                            <span id="summaryTotal">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="closeModalBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmBookingBtn">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Booking submitted successfully!</span>
+    </div>
+
+    <script>
+        // Tour Data with Detailed Itineraries
+        const tourData = {
+            'tigers-nest-trek': {
+                title: 'Tiger\'s Nest Trek Experience',
+                duration: '5 Days / 4 Nights',
+                price: 1950,
+                itinerary: [
+                    {
+                        day: 'Day 1: Arrival in Paro',
+                        description: 'Arrive at Paro International Airport, meet your guide, and transfer to your hotel. Afternoon orientation and visit to the National Museum.'
+                    },
+                    {
+                        day: 'Day 2: Tiger\'s Nest Hike',
+                        description: 'Full day hike to Taktsang Monastery (Tiger\'s Nest). Early morning start for the 4-5 hour round trip hike with picnic lunch at the viewpoint.'
+                    },
+                    {
+                        day: 'Day 3: Paro Valley Exploration',
+                        description: 'Visit Rinpung Dzong, Kyichu Lhakhang (one of Bhutan\'s oldest temples), and traditional farmhouses. Optional archery demonstration.'
+                    },
+                    {
+                        day: 'Day 4: Dochula Pass & Thimphu',
+                        description: 'Drive to Thimphu via Dochula Pass (3,100m). Visit the 108 stupas and enjoy panoramic Himalayan views. Explore Thimphu markets.'
+                    },
+                    {
+                        day: 'Day 5: Departure',
+                        description: 'Morning visit to Buddha Dordenma statue. Transfer to Paro Airport for departure with traditional scarf ceremony.'
+                    }
+                ],
+                features: [
+                    'All airport transfers',
+                    '4 nights accommodation (3-4 star hotels)',
+                    'All meals (breakfast, lunch, dinner)',
+                    'Licensed English-speaking guide',
+                    'All entrance fees and permits',
+                    'Bottled water throughout',
+                    'Traditional hot stone bath experience'
+                ]
+            },
+            'cultural-discovery': {
+                title: 'Bhutan Cultural Discovery',
+                duration: '7 Days / 6 Nights',
+                price: 2450,
+                itinerary: [
+                    {
+                        day: 'Day 1: Arrival & Paro Orientation',
+                        description: 'Arrive in Paro, transfer to hotel. Visit Paro Dzong and Kyichu Lhakhang. Welcome dinner with cultural performance.'
+                    },
+                    {
+                        day: 'Day 2: Tiger\'s Nest Monastery',
+                        description: 'Full day hike to Taktsang Monastery. Evening relaxation with optional traditional hot stone bath.'
+                    },
+                    {
+                        day: 'Day 3: Paro to Thimphu',
+                        description: 'Drive to Thimphu via Dochula Pass. Visit Memorial Chorten, Tashichho Dzong, and Buddha Point.'
+                    },
+                    {
+                        day: 'Day 4: Thimphu Cultural Day',
+                        description: 'Visit National Library, Painting School, Folk Heritage Museum, and weekend market (if applicable).'
+                    },
+                    {
+                        day: 'Day 5: Thimphu to Punakha',
+                        description: 'Drive to Punakha, visit Chimi Lhakhang (Fertility Temple) and Punakha Dzong at river confluence.'
+                    },
+                    {
+                        day: 'Day 6: Punakha Exploration',
+                        description: 'Hike to Khamsum Yulley Namgyal Chorten, visit Sangchhen Dorji Lhuendrup nunnery.'
+                    },
+                    {
+                        day: 'Day 7: Departure',
+                        description: 'Return drive to Paro Airport with stop at Semtokha Dzong. Departure ceremony.'
+                    }
+                ],
+                features: [
+                    'All airport transfers',
+                    '6 nights accommodation (4-star hotels)',
+                    'All meals including welcome dinner',
+                    'Expert cultural guide',
+                    'All entrance fees and permits',
+                    'Cultural performance tickets',
+                    'Traditional dress rental for photos'
+                ]
+            },
+            'mountain-passes': {
+                title: 'Bhutan Mountain Passes',
+                duration: '8 Days / 7 Nights',
+                price: 2200,
+                itinerary: [
+                    {
+                        day: 'Day 1: Arrival in Paro',
+                        description: 'Arrive in Paro, acclimatization. Visit Paro Dzong and evening stroll through Paro town.'
+                    },
+                    {
+                        day: 'Day 2: Chele La Pass',
+                        description: 'Drive to Chele La Pass (3,988m) - highest motorable pass in Bhutan. Hike through rhododendron forests with mountain views.'
+                    },
+                    {
+                        day: 'Day 3: Tiger\'s Nest Hike',
+                        description: 'Full day hike to Taktsang Monastery. Optional pony ride for part of the journey.'
+                    },
+                    {
+                        day: 'Day 4: Paro to Thimphu via Dochula',
+                        description: 'Scenic drive to Thimphu via Dochula Pass. Visit the 108 stupas and enjoy Himalayan panorama.'
+                    },
+                    {
+                        day: 'Day 5: Thimphu to Punakha',
+                        description: 'Drive through winding mountain roads to Punakha. Visit Punakha Dzong and suspension bridge.'
+                    },
+                    {
+                        day: 'Day 6: Punakha to Phobjikha',
+                        description: 'Drive to Gangtey Valley via Pele La Pass (3,420m). Visit Gangtey Monastery and nature trails.'
+                    },
+                    {
+                        day: 'Day 7: Phobjikha to Paro',
+                        description: 'Return drive to Paro with photo stops at mountain passes. Farewell dinner.'
+                    },
+                    {
+                        day: 'Day 8: Departure',
+                        description: 'Morning at leisure, last minute shopping. Transfer to airport for departure.'
+                    }
+                ],
+                features: [
+                    'All transportation in comfortable vehicle',
+                    '7 nights accommodation',
+                    'All meals during tour',
+                    'Expert mountain guide',
+                    'All pass permits and fees',
+                    'Photography guide assistance',
+                    'Oxygen cylinders for high altitude'
+                ]
+            }
+        };
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navContainer = document.getElementById('navContainer');
+        const exploreToursBtn = document.getElementById('exploreToursBtn');
+        const bookCallBtn = document.getElementById('bookCallBtn');
+        const mainSearchForm = document.getElementById('mainSearchForm');
+        const viewTourButtons = document.querySelectorAll('.view-tour-btn');
+        const bookNowButtons = document.querySelectorAll('.book-now-btn');
+        const bookingModal = document.getElementById('bookingModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalTitle = document.getElementById('modalTitle');
+        const itineraryContent = document.getElementById('itineraryContent');
+        const includedFeatures = document.getElementById('includedFeatures');
+        const bookingForm = document.getElementById('bookingForm');
+        const bookingTravelers = document.getElementById('bookingTravelers');
+        const confirmBookingBtn = document.getElementById('confirmBookingBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const subscribeBtn = document.getElementById('subscribeBtn');
+        const newsletterEmail = document.getElementById('newsletterEmail');
+
+        // Summary elements
+        const summaryPackage = document.getElementById('summaryPackage');
+        const summaryDuration = document.getElementById('summaryDuration');
+        const summaryPrice = document.getElementById('summaryPrice');
+        const summaryTravelers = document.getElementById('summaryTravelers');
+        const summaryTotal = document.getElementById('summaryTotal');
+
+        // Current booking data
+        let currentBooking = null;
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navContainer.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navContainer.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navContainer.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Explore Tours Button
+        exploreToursBtn.addEventListener('click', () => {
+            document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+            showToast('Exploring our tour packages...');
+        });
+
+        // Book a Call Button
+        bookCallBtn.addEventListener('click', () => {
+            showToast('Redirecting to call scheduling...');
+            // In a real implementation, this would open a calendar/scheduling system
+            setTimeout(() => {
+                alert('Booking system would open here. In production, this would connect to Calendly, Acuity, or similar scheduling service.');
+            }, 500);
+        });
+
+        // Main search form submission
+        mainSearchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const destination = document.getElementById('destination').value;
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const travelers = document.getElementById('travelers').value;
+            
+            showToast(`Searching ${travelers} to ${destination} from ${checkin} to ${checkout}`);
+            
+            // In a real implementation, this would filter and display results
+            setTimeout(() => {
+                document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+            }, 800);
+        });
+
+        // Set default dates for forms
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const nextWeek = new Date(today);
+        nextWeek.setDate(nextWeek.getDate() + 10);
+        
+        const formatDate = (date) => date.toISOString().split('T')[0];
+        
+        // Set min dates and defaults
+        const checkinInput = document.getElementById('checkin');
+        const checkoutInput = document.getElementById('checkout');
+        const bookingDateInput = document.getElementById('bookingDate');
+        
+        checkinInput.min = formatDate(today);
+        checkoutInput.min = formatDate(tomorrow);
+        bookingDateInput.min = formatDate(tomorrow);
+        
+        if (!checkinInput.value) checkinInput.value = formatDate(tomorrow);
+        if (!checkoutInput.value) checkoutInput.value = formatDate(nextWeek);
+        if (!bookingDateInput.value) bookingDateInput.value = formatDate(nextWeek);
+
+        // View Tour buttons
+        viewTourButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tour = button.getAttribute('data-tour');
+                showTourDetails(tour);
+            });
+        });
+
+        // Book Now buttons
+        bookNowButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const packageId = button.getAttribute('data-package');
+                openBookingModal(packageId);
+            });
+        });
+
+        // Close modal buttons
+        closeModal.addEventListener('click', closeBookingModal);
+        closeModalBtn.addEventListener('click', closeBookingModal);
+
+        // Close modal when clicking outside
+        bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) {
+                closeBookingModal();
+            }
+        });
+
+        // Update booking summary when travelers change
+        bookingTravelers.addEventListener('change', updateBookingSummary);
+
+        // Confirm booking button
+        confirmBookingBtn.addEventListener('click', submitBooking);
+
+        // Newsletter subscription
+        subscribeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = newsletterEmail.value.trim();
+            if (!email || !isValidEmail(email)) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            showToast('Thank you for subscribing to our newsletter!');
+            newsletterEmail.value = '';
+        });
+
+        // Functions
+        function showTourDetails(tourId) {
+            // For simplicity, we'll just open the booking modal with the first package
+            // In a full implementation, this would show a detailed tour page
+            openBookingModal('tigers-nest-trek');
+        }
+
+        function openBookingModal(packageId) {
+            if (!tourData[packageId]) {
+                showToast('Tour package not found', 'error');
+                return;
+            }
+            
+            currentBooking = tourData[packageId];
+            
+            // Update modal title
+            modalTitle.textContent = `Book: ${currentBooking.title}`;
+            
+            // Populate itinerary
+            itineraryContent.innerHTML = '';
+            currentBooking.itinerary.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day-itinerary';
+                dayElement.innerHTML = `
+                    <h5><i class="fas fa-calendar-day"></i> ${day.day}</h5>
+                    <p>${day.description}</p>
+                `;
+                itineraryContent.appendChild(dayElement);
+            });
+            
+            // Populate features
+            includedFeatures.innerHTML = '';
+            currentBooking.features.forEach(feature => {
+                const featureElement = document.createElement('div');
+                featureElement.className = 'feature-item';
+                featureElement.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${feature}</span>
+                `;
+                includedFeatures.appendChild(featureElement);
+            });
+            
+            // Update summary
+            summaryPackage.textContent = currentBooking.title;
+            summaryDuration.textContent = currentBooking.duration;
+            summaryPrice.textContent = `$${currentBooking.price.toLocaleString()}`;
+            
+            updateBookingSummary();
+            
+            // Show modal
+            bookingModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            bookingForm.reset();
+            currentBooking = null;
+        }
+
+        function updateBookingSummary() {
+            if (!currentBooking) return;
+            
+            const travelers = parseInt(bookingTravelers.value) || 2;
+            const total = currentBooking.price * travelers;
+            
+            summaryTravelers.textContent = travelers;
+            summaryTotal.textContent = `$${total.toLocaleString()}`;
+        }
+
+        function submitBooking() {
+            if (!currentBooking) {
+                showToast('No booking selected', 'error');
+                return;
+            }
+            
+            // Basic form validation
+            const name = document.getElementById('bookingName').value.trim();
+            const email = document.getElementById('bookingEmail').value.trim();
+            const phone = document.getElementById('bookingPhone').value.trim();
+            const date = document.getElementById('bookingDate').value;
+            
+            if (!name || !email || !phone || !date) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // In a real implementation, this would send data to a server
+            const bookingData = {
+                package: currentBooking.title,
+                name: name,
+                email: email,
+                phone: phone,
+                travelers: bookingTravelers.value,
+                date: date,
+                notes: document.getElementById('bookingNotes').value.trim(),
+                total: currentBooking.price * parseInt(bookingTravelers.value)
+            };
+            
+            console.log('Booking submitted:', bookingData);
+            
+            // Show success message
+            showToast(`Booking confirmed for ${bookingData.travelers} travelers! We'll contact you within 24 hours.`);
+            
+            // Close modal and reset form
+            closeBookingModal();
+            
+            // In a real app, you might redirect to a confirmation page
+            // or send the data to your booking system
+        }
+
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            
+            // Set color based on type
+            if (type === 'error') {
+                toast.style.backgroundColor = '#dc3545';
+            } else {
+                toast.style.backgroundColor = 'var(--secondary)';
+            }
+            
+            toast.classList.add('show');
+            
+            // Hide after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
